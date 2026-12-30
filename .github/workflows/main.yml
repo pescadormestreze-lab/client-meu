@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Compilar
+        run: |
+          git clone --depth 1 https://github.com/nea89o/Forge1.8.9Template t
+          cp -r src/main/java/com/meuclient t/src/main/java/com/
+          cd t
+          ./gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MeuClient
+          path: t/build/libs/*.jar
